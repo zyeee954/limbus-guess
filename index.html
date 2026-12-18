@@ -20,6 +20,7 @@
     </div>
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="game" role="tab" aria-selected="true">开始猜</button>
+      <button class="tab" data-tab="sets" role="tab" aria-selected="false">线索模式</button>
       <button class="tab" data-tab="codex" role="tab" aria-selected="false">人格图鉴</button>
       <button class="tab" data-tab="howto" role="tab" aria-selected="false">玩法说明</button>
     </nav>
@@ -109,6 +110,94 @@
       </div>
     </section>
 
+    <!-- ============ 线索模式页 ============ -->
+    <section id="panel-sets" class="panel">
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="status-row">
+            <div class="attempts" id="set-attempts-label">剩余机会 <b>8</b> / 8</div>
+            <div class="status-msg" id="set-status-msg">猜一位罪人的<b>人格</b>，看看线索。</div>
+            <button class="btn btn-ghost" id="set-btn-new" type="button">新一局</button>
+          </div>
+
+          <div class="guess-box" id="set-guess-box">
+            <div class="combo">
+              <input id="set-guess-input" type="text" autocomplete="off" spellcheck="false"
+                     placeholder="输入人格名，例如：剑契 李箱 / W公司 / 黑兽" aria-label="输入猜的人格">
+              <button class="btn btn-primary" id="set-btn-submit" type="button">猜</button>
+              <ul class="suggest" id="set-suggest" hidden></ul>
+            </div>
+            <div class="hint-line">支持中文名、组织名、日文名与英文名搜索 · ↑↓ 选择，Enter 确认</div>
+          </div>
+
+          <div class="table-wrap" id="set-table-wrap" hidden>
+            <table class="feedback sets-table" id="set-feedback-table">
+              <thead>
+                <tr class="head-row">
+                  <th class="col-guess">猜测</th>
+                  <th>罪人</th>
+                  <th>性别</th>
+                  <th>稀有度</th>
+                  <th>技能罪孽属性</th>
+                  <th>技能攻击属性</th>
+                </tr>
+              </thead>
+              <tbody id="set-feedback-body"></tbody>
+            </table>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot hit"></i>完全命中</span>
+            <span><i class="dot near"></i>接近（集合有交集但不完全相同）</span>
+            <span><i class="dot miss"></i>不符</span>
+            <span class="legend-note">稀有度差 1～2 显示黄色，数值旁的 ↑ / ↓ 表示答案比猜测大 / 小</span>
+          </div>
+
+          <div class="result-card" id="set-result-card" hidden></div>
+
+          <div class="howto-mini">
+            <h3>规则速览</h3>
+            <ul>
+              <li><b>技能罪孽属性</b>：三个技能的罪孽属性去重后比较，多形态的 S3 也会并入。</li>
+              <li><b>技能攻击属性</b>：三个技能的斩击 / 突刺 / 打击去重后同样比较。</li>
+              <li>集合完全相同时显示绿色；有交集但不同显示黄色；没有相同项显示灰色。</li>
+              <li>每局 8 次机会，战绩与「开始猜」分开记录。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="game-side">
+          <div class="side-card stats-card">
+            <h3>我的战绩</h3>
+            <div class="stat-grid">
+              <div><b id="set-stat-played">0</b><span>已玩</span></div>
+              <div><b id="set-stat-winrate">0%</b><span>胜率</span></div>
+              <div><b id="set-stat-streak">0</b><span>连胜</span></div>
+              <div><b id="set-stat-best">0</b><span>最高连胜</span></div>
+            </div>
+            <div class="dist" id="set-dist"></div>
+            <div class="dist-labels" id="set-dist-labels"></div>
+          </div>
+
+          <div class="side-card answer-card" id="set-answer-card" hidden>
+            <h3>答案</h3>
+            <div class="answer-body" id="set-answer-body"></div>
+          </div>
+
+          <div class="side-card tip-card">
+            <h3>线索怎么看</h3>
+            <ul>
+              <li><b>罪人</b>：12 位罪人之一。</li>
+              <li><b>性别</b>：该罪人的性别。</li>
+              <li><b>稀有度</b>：★ / ★★ / ★★★，差 1～2 为黄色。</li>
+              <li><b>技能罪孽属性</b>：三个技能的罪属性集合。</li>
+              <li><b>技能攻击属性</b>：斩击 / 突刺 / 打击的集合。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ============ 图鉴页 ============ -->
     <section id="panel-codex" class="panel">
       <div class="codex-toolbar">
@@ -148,5 +237,6 @@
 
   <script src="data/identities.data.js"></script>
   <script src="app.js"></script>
+  <script src="app-sets.js"></script>
 </body>
 </html>

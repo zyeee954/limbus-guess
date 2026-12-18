@@ -184,6 +184,7 @@ main { max-width: 1460px; margin: 0 auto; padding: 26px 22px 60px; }
   padding: 6px;
 }
 table.feedback { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 1000px; }
+table.feedback.sets-table { min-width: 640px; }
 table.feedback th {
   font-weight: 500; font-size: 11px; color: var(--muted);
   padding: 5px 2px; text-align: center; white-space: nowrap;
@@ -315,6 +316,14 @@ td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
 .howto li { margin: 7px 0; }
 .howto-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 10px 0; font-size: 13px; }
 .howto .muted { color: var(--muted); font-size: 12px; }
+
+.howto-mini {
+  margin-top: 14px; padding: 12px 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.howto-mini h3 { margin: 0 0 6px; font-size: 13px; color: var(--accent-2); letter-spacing: 1px; }
+.howto-mini ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #cfc8dd; }
+.howto-mini li { margin: 4px 0; }
 
 .footer { text-align: center; color: #5f5872; font-size: 12px; padding: 18px; border-top: 1px solid var(--line); }
 
