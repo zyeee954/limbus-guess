@@ -349,3 +349,5 @@ td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
   .codex-detail .cd-panel { grid-template-columns: 1fr; }
   .codex-detail img.cd-art { max-width: 150px; margin: 0 auto; }
 }
+
+/* sync-test */
