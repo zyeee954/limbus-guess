@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>猜边狱巴士人格 · Limbus Wordle</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%8C%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <h1>猜边狱巴士人格</h1>
+        <p class="sub">Limbus Wordle · <span id="dataset-count">189</span> 个罪人人格</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="game" role="tab" aria-selected="true">开始猜</button>
+      <button class="tab" data-tab="codex" role="tab" aria-selected="false">人格图鉴</button>
+      <button class="tab" data-tab="howto" role="tab" aria-selected="false">玩法说明</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ 游戏页 ============ -->
+    <section id="panel-game" class="panel active">
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="status-row">
+            <div class="attempts" id="attempts-label">剩余机会 <b>8</b> / 8</div>
+            <div class="status-msg" id="status-msg">猜一位罪人的<b>人格</b>，看看线索。</div>
+            <button class="btn btn-ghost" id="btn-new" type="button">新一局</button>
+          </div>
+
+          <div class="guess-box" id="guess-box">
+            <div class="combo">
+              <input id="guess-input" type="text" autocomplete="off" spellcheck="false"
+                     placeholder="输入人格名，例如：剑契 李箱 / W公司 / 黑兽" aria-label="输入猜的人格">
+              <button class="btn btn-primary" id="btn-submit" type="button">猜</button>
+              <ul class="suggest" id="suggest" hidden></ul>
+            </div>
+            <div class="hint-line" id="hint-line">支持中文名、组织名、日文名与英文名搜索 · ↑↓ 选择，Enter 确认</div>
+          </div>
+
+          <div class="table-wrap" id="table-wrap" hidden>
+            <table class="feedback" id="feedback-table">
+              <thead>
+                <tr class="group-row">
+                  <th rowspan="2" class="col-guess">猜测</th>
+                  <th colspan="8">基础属性</th>
+                  <th colspan="9">技能线索</th>
+                  <th colspan="3">守备技能</th>
+                </tr>
+                <tr class="head-row">
+                  <th>罪人</th><th>稀有度</th><th>生命</th><th>速度</th><th>防御修正</th>
+                  <th>斩抗</th><th>突抗</th><th>打抗</th>
+                  <th>S1罪</th><th>S1型</th><th>S1币</th>
+                  <th>S2罪</th><th>S2型</th><th>S2币</th>
+                  <th>S3罪</th><th>S3型</th><th>S3币</th>
+                  <th>守备</th><th>守备币</th><th>守备威力</th>
+                </tr>
+              </thead>
+              <tbody id="feedback-body"></tbody>
+            </table>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot hit"></i>完全命中</span>
+            <span><i class="dot near"></i>接近（同类别 / 数值接近）</span>
+            <span><i class="dot miss"></i>不符</span>
+            <span class="legend-note">数值格里的 ↑ / ↓ 表示答案比你的猜测大 / 小</span>
+          </div>
+
+          <div class="result-card" id="result-card" hidden></div>
+        </div>
+
+        <aside class="game-side">
+          <div class="side-card stats-card">
+            <h3>我的战绩</h3>
+            <div class="stat-grid">
+              <div><b id="stat-played">0</b><span>已玩</span></div>
+              <div><b id="stat-winrate">0%</b><span>胜率</span></div>
+              <div><b id="stat-streak">0</b><span>连胜</span></div>
+              <div><b id="stat-best">0</b><span>最高连胜</span></div>
+            </div>
+            <div class="dist" id="dist"></div>
+          </div>
+
+          <div class="side-card answer-card" id="answer-card" hidden>
+            <h3>答案</h3>
+            <div class="answer-body" id="answer-body"></div>
+          </div>
+
+          <div class="side-card tip-card">
+            <h3>线索怎么看</h3>
+            <ul>
+              <li><b>罪人</b>：12 位罪人之一。</li>
+              <li><b>罪属性</b>：暴怒 / 色欲 / 怠惰 / 暴食 / 忧郁 / 傲慢 / 嫉妒。</li>
+              <li><b>攻击类型</b>：斩击 / 突刺 / 打击。</li>
+              <li><b>抗性</b>：×2 弱点、×1 普通、×0.5 抗性。</li>
+              <li><b>守备</b>：守备 / 闪避 / 反击，共 3 项线索。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 图鉴页 ============ -->
+    <section id="panel-codex" class="panel">
+      <div class="codex-toolbar">
+        <input id="codex-filter" type="search" placeholder="筛选：罪人 / 组织 / 罪属性 / 英文名…" autocomplete="off">
+        <div class="codex-count" id="codex-count"></div>
+      </div>
+      <div class="codex-grid" id="codex-grid"></div>
+      <div class="codex-detail" id="codex-detail" hidden></div>
+    </section>
+
+    <!-- ============ 说明页 ============ -->
+    <section id="panel-howto" class="panel">
+      <article class="howto">
+        <h2>玩法说明</h2>
+        <p>系统会从题库里随机选一位人格，你有 <b>8 次</b> 机会猜中它。每次猜测后，会返回一张 20 列线索表：</p>
+        <ol>
+          <li><b>基础属性</b>（8 列）：罪人、稀有度、生命、最高速度、防御修正、斩击抗性、突刺抗性、打击抗性。</li>
+          <li><b>技能线索</b>（9 列）：三个技能的罪属性、攻击类型、硬币数。</li>
+          <li><b>守备技能</b>（3 列）：守备类型（守备 / 闪避 / 反击）、硬币数、基础威力。</li>
+        </ol>
+        <div class="howto-legend">
+          <span><i class="dot hit"></i>绿色：完全命中。</span>
+          <span><i class="dot near"></i>黄色：接近——抗性同档位、数值在容差内，或硬币数差 1。</span>
+          <span><i class="dot miss"></i>灰色：不符。</span>
+        </div>
+        <p>数值类（生命、速度、防御修正、硬币数等）还会给出 <b>↑ / ↓</b>，告诉你答案比你的猜测高还是低。</p>
+        <p class="muted">数据来源：gacha-data.com 的人格数值与技能数据 + LocalizeLimbusCompany 官方汉化包的人格中文名，共 189 位人格。本页仅作学习/娱乐用途，游戏版权归 Project Moon 所有。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>猜边狱巴士人格 · 本地静态页面，无后端</span>
+  </footer>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data/identities.data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
