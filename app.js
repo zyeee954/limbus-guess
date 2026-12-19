@@ -442,15 +442,22 @@
 
   function openDetail(d) {
     var el = $('#codex-detail');
-    var s1 = skillOf(d, 'Skill 1'), s2 = skillOf(d, 'Skill 2'), s3 = skillOf(d, 'Skill 3');
-    var df = defenseOf(d);
-    function skillLine(s, label) {
+    var slotted = (d.skills || []).filter(function (s) {
+      return ['Skill 1', 'Skill 2', 'Skill 3', 'Defense'].indexOf(s.slot) !== -1;
+    });
+    function skillLine(s) {
       if (!s) return '';
-      return '<div class="cd-skill"><b>' + label + ' ' + esc(s.name) + '</b>' +
-        '<div class="cd-skill-sub">' + esc(sinZhOf(s)) + ' · ' + esc(dmgZhOf(s)) +
-        ' · ' + (s.coins != null ? s.coins + ' 币 ' : '') +
+      var label = s.slot === 'Defense' ? '守备' : s.slot.replace('Skill ', 'S');
+      var meta = [sinZhOf(s), s.dmgType ? dmgZhOf(s) : '', s.defKind ? defZhOf(s) : '']
+        .filter(Boolean).join(' · ');
+      var nums = (s.coins != null ? s.coins + ' 币 ' : '') +
         (s.coinPower != null ? '+' + s.coinPower + ' · ' : '') +
-        '基础 ' + (s.base != null ? s.base : '—') + '</div></div>';
+        '基础 ' + (s.base != null ? s.base : '—');
+      var eff = s.effect
+        ? '<div class="cd-effect">' + esc(s.effect) + '</div>'
+        : '<div class="cd-effect cd-effect-empty">（无同步 4 效果文本）</div>';
+      return '<div class="cd-skill"><b>' + esc(label) + ' ' + esc(s.name) + '</b>' +
+        '<div class="cd-skill-sub">' + esc(meta) + ' · ' + esc(nums) + '</div>' + eff + '</div>';
     }
     el.innerHTML =
       '<div class="cd-panel">' +
@@ -471,10 +478,7 @@
       '<div><span>斩 / 突 / 打抗</span><span>' + esc(d.slashTaken) + ' / ' + esc(d.pierceTaken) + ' / ' + esc(d.bluntTaken) + '</span></div>' +
       '</div>' +
       '<div class="cd-skills">' +
-      skillLine(s1, 'S1') + skillLine(s2, 'S2') + skillLine(s3, 'S3') +
-      (df ? '<div class="cd-skill"><b>守备 ' + esc(defZhOf(df)) + '</b><div class="cd-skill-sub">' +
-        esc(sinZhOf(df)) + (df.dmgType ? ' · ' + esc(dmgZhOf(df)) : '') +
-        ' · ' + (df.coins != null ? df.coins + ' 币 ' : '') + '基础 ' + (df.base != null ? df.base : '—') + '</div></div>' : '') +
+      slotted.map(skillLine).join('') +
       '</div>' +
       '</div></div>';
     el.hidden = false;

@@ -302,6 +302,13 @@ td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
 .codex-detail .cd-skill { margin: 6px 0; }
 .codex-detail .cd-skill b { color: var(--accent-2); font-weight: 600; }
 .codex-detail .cd-skill .cd-skill-sub { color: var(--muted); font-size: 11px; }
+.cd-effect {
+  margin-top: 4px; padding: 6px 9px;
+  background: #0f0d14; border-left: 2px solid rgba(201,38,60,.55); border-radius: 5px;
+  font-size: 11.5px; line-height: 1.6; color: #ded6ee;
+  white-space: pre-wrap; word-break: break-word;
+}
+.cd-effect-empty { color: #6f6783; font-style: italic; }
 .cd-close {
   position: absolute; top: 10px; right: 12px; border: none; background: #2c2438;
   color: var(--text); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 15px;
