@@ -309,6 +309,13 @@ td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
   white-space: pre-wrap; word-break: break-word;
 }
 .cd-effect-empty { color: #6f6783; font-style: italic; }
+.cd-kw { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.cd-kw-chip {
+  font-size: 10.5px; padding: 1px 7px; border-radius: 999px; line-height: 1.6;
+  border: 1px solid transparent;
+}
+.cd-kw-chip.kw-effect { background: rgba(201,38,60,.16); border-color: rgba(201,38,60,.45); color: #ffc9d2; }
+.cd-kw-chip.kw-timing { background: rgba(226,180,90,.13); border-color: rgba(226,180,90,.4); color: #f4dfae; }
 .cd-close {
   position: absolute; top: 10px; right: 12px; border: none; background: #2c2438;
   color: var(--text); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 15px;

@@ -456,8 +456,19 @@
       var eff = s.effect
         ? '<div class="cd-effect">' + esc(s.effect) + '</div>'
         : '<div class="cd-effect cd-effect-empty">（无同步 4 效果文本）</div>';
+      var chips = '';
+      if ((s.effectKeywords || []).length || (s.timingKeywords || []).length) {
+        chips = '<div class="cd-kw">' +
+          (s.effectKeywords || []).map(function (k) {
+            return '<span class="cd-kw-chip kw-effect">' + esc(k) + '</span>';
+          }).join('') +
+          (s.timingKeywords || []).map(function (k) {
+            return '<span class="cd-kw-chip kw-timing">' + esc(k) + '</span>';
+          }).join('') +
+          '</div>';
+      }
       return '<div class="cd-skill"><b>' + esc(label) + ' ' + esc(s.name) + '</b>' +
-        '<div class="cd-skill-sub">' + esc(meta) + ' · ' + esc(nums) + '</div>' + eff + '</div>';
+        '<div class="cd-skill-sub">' + esc(meta) + ' · ' + esc(nums) + '</div>' + chips + eff + '</div>';
     }
     el.innerHTML =
       '<div class="cd-panel">' +
