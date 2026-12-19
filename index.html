@@ -27,6 +27,7 @@
       <button class="tab" data-tab="skillg" role="tab" aria-selected="false">猜技能</button>
       <button class="tab" data-tab="codex" role="tab" aria-selected="false">人格图鉴</button>
       <button class="tab" data-tab="ego" role="tab" aria-selected="false">E.G.O 图鉴</button>
+      <button class="tab" data-tab="units" role="tab" aria-selected="false">单位图鉴</button>
       <button class="tab" data-tab="howto" role="tab" aria-selected="false">玩法说明</button>
     </nav>
   </header>
@@ -588,6 +589,21 @@
       <div class="codex-detail" id="ego-detail" hidden></div>
     </section>
 
+    <!-- ============ 单位图鉴页 ============ -->
+    <section id="panel-units" class="panel">
+      <div class="unit-tabs" id="unit-tabs">
+        <button class="unit-tab active" data-kind="enemies" type="button">敌方单位 <b>0</b></button>
+        <button class="unit-tab" data-kind="abnormalities" type="button">异想体 <b>0</b></button>
+        <button class="unit-tab" data-kind="assists" type="button">助战单位 <b>0</b></button>
+      </div>
+      <div class="codex-toolbar">
+        <input id="unit-filter" type="search" placeholder="筛选：名称 / 章节 / 技能名 / 关键词" autocomplete="off">
+        <div class="codex-count" id="unit-count"></div>
+      </div>
+      <div class="unit-grid" id="unit-grid"></div>
+      <div class="codex-detail" id="unit-detail" hidden></div>
+    </section>
+
     <!-- ============ 说明页 ============ -->
     <section id="panel-howto" class="panel">
       <article class="howto">
@@ -627,5 +643,6 @@
   <script src="app-ego-guess.js"></script>
   <script src="app-skill-guess.js"></script>
   <script src="app-egos.js"></script>
+  <script src="app-units.js"></script>
 </body>
 </html>
