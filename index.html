@@ -23,6 +23,7 @@
       <button class="tab" data-tab="sets" role="tab" aria-selected="false">线索模式</button>
       <button class="tab" data-tab="kw" role="tab" aria-selected="false">关键词模式</button>
       <button class="tab" data-tab="slots" role="tab" aria-selected="false">分技能模式</button>
+      <button class="tab" data-tab="egog" role="tab" aria-selected="false">猜 E.G.O</button>
       <button class="tab" data-tab="codex" role="tab" aria-selected="false">人格图鉴</button>
       <button class="tab" data-tab="ego" role="tab" aria-selected="false">E.G.O 图鉴</button>
       <button class="tab" data-tab="howto" role="tab" aria-selected="false">玩法说明</button>
@@ -393,6 +394,92 @@
       <div class="codex-detail" id="codex-detail" hidden></div>
     </section>
 
+    <!-- ============ 猜 E.G.O 页 ============ -->
+    <section id="panel-egog" class="panel">
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="status-row">
+            <div class="attempts" id="eg-attempts-label">剩余机会 <b>8</b> / 8</div>
+            <div class="status-msg" id="eg-status-msg">猜一件 E.G.O，看看线索。</div>
+            <button class="btn btn-ghost" id="eg-btn-new" type="button">新一局</button>
+          </div>
+
+          <div class="guess-box" id="eg-guess-box">
+            <div class="combo">
+              <input id="eg-guess-input" type="text" autocomplete="off" spellcheck="false"
+                     placeholder="输入 E.G.O 名，例如：乌瞰刀 / 第四根火柴" aria-label="输入猜的 E.G.O">
+              <button class="btn btn-primary" id="eg-btn-submit" type="button">猜</button>
+              <ul class="suggest" id="eg-suggest" hidden></ul>
+            </div>
+            <div class="hint-line">支持中文名、英文名、罪人、异想体搜索 · ↑↓ 选择，Enter 确认</div>
+          </div>
+
+          <div class="table-wrap" id="eg-table-wrap" hidden>
+            <table class="feedback eg-table" id="eg-feedback-table">
+              <thead>
+                <tr class="head-row">
+                  <th class="col-guess">猜测</th>
+                  <th>所属罪人</th>
+                  <th>等级</th>
+                  <th>罪孽属性</th>
+                  <th>攻击容量</th>
+                </tr>
+              </thead>
+              <tbody id="eg-feedback-body"></tbody>
+            </table>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot hit"></i>完全命中</span>
+            <span><i class="dot near"></i>接近（等级 / 攻击容量差 1）</span>
+            <span><i class="dot miss"></i>不符</span>
+            <span class="legend-note">等级与攻击容量旁的 ↑ / ↓ 表示答案比猜测高 / 低</span>
+          </div>
+
+          <div class="result-card" id="eg-result-card" hidden></div>
+
+          <div class="howto-mini">
+            <h3>规则速览</h3>
+            <ul>
+              <li>每局从 118 件 E.G.O 里随机抽一件，8 次机会。</li>
+              <li>罪人与罪孽属性：相同为绿，不同为灰。</li>
+              <li>等级按 ZAYIN → TETH → HE → WAW → ALEPH 排序，差 1 为黄，差 2 以上为灰。</li>
+              <li>攻击容量：相同为绿，差 1 为黄，差 2 以上为灰。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="game-side">
+          <div class="side-card stats-card">
+            <h3>我的战绩</h3>
+            <div class="stat-grid">
+              <div><b id="eg-stat-played">0</b><span>已玩</span></div>
+              <div><b id="eg-stat-winrate">0%</b><span>胜率</span></div>
+              <div><b id="eg-stat-streak">0</b><span>连胜</span></div>
+              <div><b id="eg-stat-best">0</b><span>最高连胜</span></div>
+            </div>
+            <div class="dist" id="eg-dist"></div>
+            <div class="dist-labels" id="eg-dist-labels"></div>
+          </div>
+
+          <div class="side-card answer-card" id="eg-answer-card" hidden>
+            <h3>答案</h3>
+            <div class="answer-body" id="eg-answer-body"></div>
+          </div>
+
+          <div class="side-card tip-card">
+            <h3>线索怎么看</h3>
+            <ul>
+              <li><b>所属罪人</b>：12 位罪人之一。</li>
+              <li><b>等级</b>：ZAYIN / TETH / HE / WAW / ALEPH。</li>
+              <li><b>罪孽属性</b>：该 E.G.O 觉醒技能的属性。</li>
+              <li><b>攻击容量</b>：同时能攻击的单位数。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ============ E.G.O 图鉴页 ============ -->
     <section id="panel-ego" class="panel">
       <div class="codex-toolbar">
@@ -436,6 +523,7 @@
   <script src="app-sets.js"></script>
   <script src="app-keywords.js"></script>
   <script src="app-slots.js"></script>
+  <script src="app-ego-guess.js"></script>
   <script src="app-egos.js"></script>
 </body>
 </html>
