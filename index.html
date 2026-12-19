@@ -24,6 +24,7 @@
       <button class="tab" data-tab="kw" role="tab" aria-selected="false">关键词模式</button>
       <button class="tab" data-tab="slots" role="tab" aria-selected="false">分技能模式</button>
       <button class="tab" data-tab="egog" role="tab" aria-selected="false">猜 E.G.O</button>
+      <button class="tab" data-tab="skillg" role="tab" aria-selected="false">猜技能</button>
       <button class="tab" data-tab="codex" role="tab" aria-selected="false">人格图鉴</button>
       <button class="tab" data-tab="ego" role="tab" aria-selected="false">E.G.O 图鉴</button>
       <button class="tab" data-tab="howto" role="tab" aria-selected="false">玩法说明</button>
@@ -384,7 +385,104 @@
       </div>
     </section>
 
-    <!-- ============ 图鉴页 ============ -->
+<!-- ============ 猜技能页 ============ -->
+<section id="panel-skillg" class="panel">
+  <div class="game-layout">
+    <div class="game-main">
+      <div class="status-row">
+        <div class="attempts" id="sk-attempts-label">剩余机会 <b>8</b> / 8</div>
+        <div class="status-msg" id="sk-status-msg">猜一个技能，六项信息全部相同即算猜对。</div>
+        <button class="btn btn-ghost" id="sk-btn-new" type="button">新一局</button>
+      </div>
+
+      <div class="mode-row">
+        <button class="btn btn-primary sk-mode-btn" data-mode="ours" data-label="猜我方" type="button">猜我方</button>
+        <button class="btn btn-ghost sk-mode-btn" data-mode="enemy" data-label="猜敌方" type="button">猜敌方</button>
+        <button class="btn btn-ghost sk-mode-btn" data-mode="all" data-label="猜全部" type="button">猜全部</button>
+      </div>
+
+      <div class="guess-box" id="sk-guess-box">
+        <div class="combo">
+          <input id="sk-guess-input" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="输入技能名，例如：偏折 / 乌瞰刀 / 挥扫" aria-label="输入猜的技能">
+          <button class="btn btn-primary" id="sk-btn-submit" type="button">猜</button>
+          <ul class="suggest" id="sk-suggest" hidden></ul>
+        </div>
+        <div class="hint-line">支持技能名、归属人格 / E.G.O / 敌方单位搜索 · ↑↓ 选择，Enter 确认</div>
+      </div>
+
+      <div class="table-wrap" id="sk-table-wrap" hidden>
+        <table class="feedback kw-table sk-table" id="sk-feedback-table">
+          <thead>
+            <tr class="head-row">
+              <th class="col-guess">猜测</th>
+              <th>罪孽属性</th>
+              <th>币数</th>
+              <th>基础威力</th>
+              <th>硬币威力</th>
+              <th>效果关键词</th>
+              <th>触发时机</th>
+            </tr>
+          </thead>
+          <tbody id="sk-feedback-body"></tbody>
+        </table>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot hit"></i>完全相同</span>
+        <span><i class="dot near"></i>有交集 / 数值接近</span>
+        <span><i class="dot super"></i>包含了答案且更多</span>
+        <span><i class="dot sub"></i>比答案少</span>
+        <span><i class="dot miss"></i>没有相同项</span>
+        <span class="legend-note">六项信息全部一致即算猜对，不要求是同一个技能</span>
+      </div>
+
+      <div class="result-card" id="sk-result-card" hidden></div>
+
+      <div class="howto-mini">
+        <h3>规则速览</h3>
+        <ul>
+          <li>每局从当前范围里随机抽一个技能，8 次机会；切换范围会开新一局。</li>
+          <li>线索：罪孽属性 / 币数 / 基础威力 / 硬币威力 / 效果关键词 / 触发时机。</li>
+          <li><b>六项信息全部相同即算猜对</b>，即使你猜的不是答案那个技能（信息相同的不同技能）也算对。</li>
+          <li>关键词用集合比较（相同 / 交集 / 包含 / 缺少 / 无交集），数值带 ↑↓ 与接近提示。</li>
+        </ul>
+      </div>
+    </div>
+
+    <aside class="game-side">
+      <div class="side-card stats-card">
+        <h3>我的战绩</h3>
+        <div class="stat-grid">
+          <div><b id="sk-stat-played">0</b><span>已玩</span></div>
+          <div><b id="sk-stat-winrate">0%</b><span>胜率</span></div>
+          <div><b id="sk-stat-streak">0</b><span>连胜</span></div>
+          <div><b id="sk-stat-best">0</b><span>最高连胜</span></div>
+        </div>
+        <div class="dist" id="sk-dist"></div>
+        <div class="dist-labels" id="sk-dist-labels"></div>
+      </div>
+
+      <div class="side-card answer-card" id="sk-answer-card" hidden>
+        <h3>答案</h3>
+        <div class="answer-body" id="sk-answer-body"></div>
+      </div>
+
+      <div class="side-card tip-card">
+        <h3>线索怎么看</h3>
+        <ul>
+          <li><b>罪孽属性</b>：暴怒 / 色欲 / 怠惰 / 暴食 / 忧郁 / 傲慢 / 嫉妒。</li>
+          <li><b>币数</b>：该技能的硬币数量。</li>
+          <li><b>基础威力 / 硬币威力</b>：技能数值。</li>
+          <li><b>效果关键词</b>：技能文本里的状态 / 数值效果。</li>
+          <li><b>触发时机</b>：使用时 / 命中时 / 拼点胜利时…</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 图鉴页 ============ -->
     <section id="panel-codex" class="panel">
       <div class="codex-toolbar">
         <input id="codex-filter" type="search" placeholder="筛选：罪人 / 组织 / 罪属性 / 英文名…" autocomplete="off">
@@ -519,11 +617,15 @@
 
   <script src="data/identities.data.js"></script>
   <script src="data/egos.data.js"></script>
+  <script src="data/enemies.data.js"></script>
+  <script src="data/abnormalities.data.js"></script>
+  <script src="data/assists.data.js"></script>
   <script src="app.js"></script>
   <script src="app-sets.js"></script>
   <script src="app-keywords.js"></script>
   <script src="app-slots.js"></script>
   <script src="app-ego-guess.js"></script>
+  <script src="app-skill-guess.js"></script>
   <script src="app-egos.js"></script>
 </body>
 </html>

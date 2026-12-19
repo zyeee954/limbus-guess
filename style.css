@@ -401,3 +401,10 @@ td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
   .codex-detail .cd-panel { grid-template-columns: 1fr; }
   .codex-detail img.cd-art { max-width: 150px; margin: 0 auto; }
 }
+
+/* ---------- 猜技能 ---------- */
+.mode-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+.mode-row .btn { padding: 8px 16px; }
+table.feedback.sk-table { min-width: 980px; }
+table.feedback.sk-table td { text-align: left; padding: 7px 6px; line-height: 1.45; font-size: 11px; }
+table.feedback.sk-table th { font-size: 10.5px; }
