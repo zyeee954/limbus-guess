@@ -24,6 +24,7 @@
       <button class="tab" data-tab="kw" role="tab" aria-selected="false">关键词模式</button>
       <button class="tab" data-tab="slots" role="tab" aria-selected="false">分技能模式</button>
       <button class="tab" data-tab="codex" role="tab" aria-selected="false">人格图鉴</button>
+      <button class="tab" data-tab="ego" role="tab" aria-selected="false">E.G.O 图鉴</button>
       <button class="tab" data-tab="howto" role="tab" aria-selected="false">玩法说明</button>
     </nav>
   </header>
@@ -392,6 +393,16 @@
       <div class="codex-detail" id="codex-detail" hidden></div>
     </section>
 
+    <!-- ============ E.G.O 图鉴页 ============ -->
+    <section id="panel-ego" class="panel">
+      <div class="codex-toolbar">
+        <input id="ego-filter" type="search" placeholder="筛选：E.G.O 名 / 罪人 / 异想体 / 关键词" autocomplete="off">
+        <div class="codex-count" id="ego-count"></div>
+      </div>
+      <div class="ego-grid" id="ego-grid"></div>
+      <div class="codex-detail" id="ego-detail" hidden></div>
+    </section>
+
     <!-- ============ 说明页 ============ -->
     <section id="panel-howto" class="panel">
       <article class="howto">
@@ -420,9 +431,11 @@
   <div class="toast" id="toast" hidden></div>
 
   <script src="data/identities.data.js"></script>
+  <script src="data/egos.data.js"></script>
   <script src="app.js"></script>
   <script src="app-sets.js"></script>
   <script src="app-keywords.js"></script>
   <script src="app-slots.js"></script>
+  <script src="app-egos.js"></script>
 </body>
 </html>
