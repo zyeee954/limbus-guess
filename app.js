@@ -454,7 +454,11 @@
         (s.coinPower != null ? '+' + s.coinPower + ' · ' : '') +
         '基础 ' + (s.base != null ? s.base : '—');
       var eff = s.effect
-        ? '<div class="cd-effect">' + esc(s.effect) + '</div>'
+        ? '<div class="cd-effect">' + esc(s.effect) +
+          (s.effectLevel && s.effectLevel < 4
+            ? '<span class="cd-eff-lvl">（同步 ' + s.effectLevel + ' 起文字未再改动，与同步 4 相同）</span>'
+            : '') +
+          '</div>'
         : '<div class="cd-effect cd-effect-empty">（无同步 4 效果文本）</div>';
       var chips = '';
       if ((s.effectKeywords || []).length || (s.timingKeywords || []).length || (s.comboKeywords || []).length) {

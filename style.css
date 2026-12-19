@@ -309,6 +309,7 @@ td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
   white-space: pre-wrap; word-break: break-word;
 }
 .cd-effect-empty { color: #6f6783; font-style: italic; }
+.cd-eff-lvl { display: block; margin-top: 3px; color: #6f6783; font-size: 10.5px; font-style: italic; }
 .cd-kw { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .cd-kw-chip {
   font-size: 10.5px; padding: 1px 7px; border-radius: 999px; line-height: 1.6;
