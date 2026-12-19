@@ -32,7 +32,7 @@
 
   function haystack(e) {
     return [e.nameZh, e.nameEn, e.nameKr, e.sinnerZh, e.sinner, e.abnormality, e.grade,
-      e.costZh, (e.skills || []).map(function (s) {
+      e.costZh, (e.aliases || []).join(' '), (e.skills || []).map(function (s) {
         return [s.name, s.effect, s.effectKeywords, s.comboKeywords, s.timingKeywords].join(' ');
       }).join(' ')].filter(Boolean).join(' ').toLowerCase();
   }

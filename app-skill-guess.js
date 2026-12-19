@@ -55,6 +55,7 @@
         name: s.nameZh || s.name || '', nameEn: s.name || '',
         owner: id.nameZh + (id.titleZh ? ' · ' + id.titleZh : ''),
         ownerShort: id.nameZh,
+        ownerAliases: (id.aliases || []).join(' '),
         sin: s.sin, coins: s.coins, base: s.base, coinPower: s.coinPower,
         effectKeywords: s.effectKeywords || [], timingKeywords: s.timingKeywords || [],
         effect: s.effect || '', slot: s.slot || '', kindLabel: s.slot || '人格技能'
@@ -70,6 +71,7 @@
         name: s.name || '', nameEn: '',
         owner: (e.nameZh || e.nameEn) + (e.sinnerZh ? ' · ' + e.sinnerZh : ''),
         ownerShort: e.nameZh || e.nameEn,
+        ownerAliases: (e.aliases || []).join(' '),
         sin: s.sin, coins: s.coins, base: s.basePower, coinPower: s.coinPower,
         effectKeywords: s.effectKeywords || [], timingKeywords: s.timingKeywords || [],
         effect: s.effect || '', slot: s.kind || '', kindLabel: s.kind === 'corrosion' ? '侵蚀' : '觉醒'
@@ -87,6 +89,7 @@
           name: s.name || s.nameEn || '', nameEn: s.nameEn || '',
           owner: (u.nameZh || u.nameEn || '') + ' · 助战',
           ownerShort: u.nameZh || u.nameEn || '',
+          ownerAliases: (u.aliases || []).join(' '),
           sin: s.sin, coins: s.coins, base: base, coinPower: s.coinPower,
           effectKeywords: s.effectKeywords || [], timingKeywords: s.timingKeywords || [],
           effect: s.effect || '', slot: '', kindLabel: '助战'
@@ -109,6 +112,7 @@
           name: s.name || s.nameEn || '', nameEn: s.nameEn || '',
           owner: (u.nameZh || u.nameEn || '') + (isAbn ? ' · 异想体' : ''),
           ownerShort: u.nameZh || u.nameEn || '',
+          ownerAliases: (u.aliases || []).join(' '),
           sin: s.sin, coins: s.coins, base: base, coinPower: s.coinPower,
           effectKeywords: s.effectKeywords || [], timingKeywords: s.timingKeywords || [],
           effect: s.effect || '', slot: '', kindLabel: isAbn ? '异想体' : '敌方'
@@ -199,7 +203,7 @@
   function buildAliases() {
     ALIASES = {};
     POOLS.all.forEach(function (e) {
-      ALIASES[e.key] = clean([e.name, e.nameEn, e.owner, e.ownerShort, sinZh(e.sin)].join(' '));
+      ALIASES[e.key] = clean([e.name, e.nameEn, e.owner, e.ownerShort, e.ownerAliases, sinZh(e.sin)].join(' '));
     });
   }
   buildAliases();

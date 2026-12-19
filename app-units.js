@@ -50,7 +50,7 @@
     var parts = [
       u.nameZh, u.nameEn, u.nameJa, u.code, u.risk, u.sin, u.sinZh,
       u.abnormality, u.chapter, join(u.chapters, ' '), join(u.locations, ' '),
-      u.clue, u.storyZh
+      u.clue, u.storyZh, (u.aliases || []).join(' ')
     ];
     (u.skills || []).forEach(function (s) {
       parts.push(s.name, s.nameEn, s.effect, s.sin, s.sinZh,

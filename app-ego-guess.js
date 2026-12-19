@@ -95,7 +95,7 @@
   // ---------- 搜索 ----------
   var ALIASES = {};
   DATA.forEach(function (e) {
-    ALIASES[e.id] = [e.nameZh, e.nameEn, e.nameKr, e.sinnerZh, e.sinner, e.abnormality, e.grade]
+    ALIASES[e.id] = (e.aliases || []).concat([e.nameZh, e.nameEn, e.nameKr, e.sinnerZh, e.sinner, e.abnormality, e.grade])
       .filter(Boolean).join(' | ').toLowerCase();
   });
   function search(q) {
@@ -108,16 +108,19 @@
     });
     hits.sort(function (a, b) {
       var qn = clean(query);
-      var ae = (clean(a.nameZh) === qn || clean(a.nameEn) === qn) ? 0 : 1;
-      var be = (clean(b.nameZh) === qn || clean(b.nameEn) === qn) ? 0 : 1;
+      var ae = (clean(a.nameZh) === qn || clean(a.nameEn) === qn || aliasHit(a, qn)) ? 0 : 1;
+      var be = (clean(b.nameZh) === qn || clean(b.nameEn) === qn || aliasHit(b, qn)) ? 0 : 1;
       return ae - be;
     });
     return hits.slice(0, 30);
   }
+  function aliasHit(e, qn) {
+    return (e.aliases || []).some(function (a) { return clean(a) === qn; });
+  }
   function exactMatches(q, list) {
     var qn = clean(q);
     return list.filter(function (e) {
-      return clean(e.nameZh) === qn || clean(e.nameEn) === qn || clean(e.nameZh + e.sinnerZh) === qn;
+      return clean(e.nameZh) === qn || clean(e.nameEn) === qn || clean(e.nameZh + e.sinnerZh) === qn || aliasHit(e, qn);
     });
   }
 

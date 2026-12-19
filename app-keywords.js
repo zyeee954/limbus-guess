@@ -131,8 +131,8 @@
   // ---------- 搜索 ----------
   var ALIASES = {};
   DATA.forEach(function (d) {
-    ALIASES[d.id] = [d.name, d.nameJa, d.nameKo, d.nameZh, d.titleZh, d.sinnerZh, d.sinZh]
-      .filter(Boolean).join(' | ').toLowerCase();
+    ALIASES[d.id] = (d.aliases || []).concat([d.name, d.nameJa, d.nameKo, d.nameZh, d.titleZh, d.sinnerZh, d.sinZh]
+    ).filter(Boolean).join(' | ').toLowerCase();
   });
   function searchIdentities(q) {
     var query = String(q || '').trim().toLowerCase();
@@ -144,17 +144,20 @@
     });
     hits.sort(function (a, b) {
       var qn = clean(query);
-      var ae = (clean(a.nameZh) === qn || clean(a.nameZh + a.titleZh) === qn || clean(a.name) === qn) ? 0 : 1;
-      var be = (clean(b.nameZh) === qn || clean(b.nameZh + b.titleZh) === qn || clean(b.name) === qn) ? 0 : 1;
+      var ae = (clean(a.nameZh) === qn || clean(a.nameZh + a.titleZh) === qn || clean(a.name) === qn || aliasHit(a, qn)) ? 0 : 1;
+      var be = (clean(b.nameZh) === qn || clean(b.nameZh + b.titleZh) === qn || clean(b.name) === qn || aliasHit(b, qn)) ? 0 : 1;
       return ae - be;
     });
     return hits.slice(0, 30);
+  }
+  function aliasHit(d, qn) {
+    return (d.aliases || []).some(function (a) { return clean(a) === qn; });
   }
   function exactMatches(q, list) {
     var qn = clean(q);
     return list.filter(function (d) {
       return clean(d.nameZh) === qn || clean(d.nameZh + d.titleZh) === qn ||
-        clean(d.name) === qn || clean(d.name + d.titleZh) === qn;
+        clean(d.name) === qn || clean(d.name + d.titleZh) === qn || aliasHit(d, qn);
     });
   }
 

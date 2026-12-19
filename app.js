@@ -124,6 +124,7 @@
     var parts = [d.name, d.nameJa, d.nameKo, d.nameZh, d.titleZh, d.sinnerZh, d.sinZh];
     var c = d.sinner + ' ' + d.sin;
     parts.push(c);
+    (d.aliases || []).forEach(function (a) { if (a) parts.push(a); });
     return parts.filter(Boolean).join(' | ').toLowerCase();
   }
   var ALIASES = {};
@@ -140,8 +141,8 @@
     // 精确匹配优先
     hits.sort(function (a, b) {
       var qn = clean(query);
-      var ae = (clean(a.nameZh) === qn || clean(a.nameZh + a.titleZh) === qn || clean(a.name) === qn) ? 0 : 1;
-      var be = (clean(b.nameZh) === qn || clean(b.nameZh + b.titleZh) === qn || clean(b.name) === qn) ? 0 : 1;
+      var ae = (clean(a.nameZh) === qn || clean(a.nameZh + a.titleZh) === qn || clean(a.name) === qn || aliasHit(a, qn)) ? 0 : 1;
+      var be = (clean(b.nameZh) === qn || clean(b.nameZh + b.titleZh) === qn || clean(b.name) === qn || aliasHit(b, qn)) ? 0 : 1;
       return ae - be;
     });
     return hits.slice(0, 30);
@@ -361,6 +362,11 @@
     ul.hidden = false;
   }
 
+  // 外号命中（输入外号等价于输入全称）
+  function aliasHit(d, qn) {
+    return (d.aliases || []).some(function (a) { return clean(a) === qn; });
+  }
+
   // 返回精确匹配（按「李箱」「李箱 LCB 罪人」等完整写法）
   function exactMatches(q, list) {
     var qn = clean(q);
@@ -368,7 +374,8 @@
       return clean(d.nameZh) === qn ||
         clean(d.nameZh + d.titleZh) === qn ||
         clean(d.name) === qn ||
-        clean(d.name + d.titleZh) === qn;
+        clean(d.name + d.titleZh) === qn ||
+        aliasHit(d, qn);
     });
   }
 
