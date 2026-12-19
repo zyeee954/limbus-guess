@@ -22,6 +22,7 @@
       <button class="tab active" data-tab="game" role="tab" aria-selected="true">开始猜</button>
       <button class="tab" data-tab="sets" role="tab" aria-selected="false">线索模式</button>
       <button class="tab" data-tab="kw" role="tab" aria-selected="false">关键词模式</button>
+      <button class="tab" data-tab="slots" role="tab" aria-selected="false">分技能模式</button>
       <button class="tab" data-tab="codex" role="tab" aria-selected="false">人格图鉴</button>
       <button class="tab" data-tab="howto" role="tab" aria-selected="false">玩法说明</button>
     </nav>
@@ -288,6 +289,99 @@
       </div>
     </section>
 
+    <!-- ============ 分技能模式页 ============ -->
+    <section id="panel-slots" class="panel">
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="status-row">
+            <div class="attempts" id="sl-attempts-label">剩余机会 <b>8</b> / 8</div>
+            <div class="status-msg" id="sl-status-msg">猜一位罪人的<b>人格</b>，三个技能分别给线索。</div>
+            <button class="btn btn-ghost" id="sl-btn-new" type="button">新一局</button>
+          </div>
+
+          <div class="guess-box" id="sl-guess-box">
+            <div class="combo">
+              <input id="sl-guess-input" type="text" autocomplete="off" spellcheck="false"
+                     placeholder="输入人格名，例如：剑契 李箱 / W公司 / 黑兽" aria-label="输入猜的人格">
+              <button class="btn btn-primary" id="sl-btn-submit" type="button">猜</button>
+              <ul class="suggest" id="sl-suggest" hidden></ul>
+            </div>
+            <div class="hint-line">支持中文名、组织名、日文名与英文名搜索 · ↑↓ 选择，Enter 确认</div>
+          </div>
+
+          <div class="table-wrap" id="sl-table-wrap" hidden>
+            <table class="feedback slots-table" id="sl-feedback-table">
+              <thead>
+                <tr class="group-row">
+                  <th rowspan="2" class="col-guess">猜测</th>
+                  <th rowspan="2">罪人</th>
+                  <th rowspan="2">稀有度</th>
+                  <th colspan="2">Skill 1</th>
+                  <th colspan="2">Skill 2</th>
+                  <th colspan="2">Skill 3</th>
+                </tr>
+                <tr class="head-row">
+                  <th>效果</th><th>时机</th>
+                  <th>效果</th><th>时机</th>
+                  <th>效果</th><th>时机</th>
+                </tr>
+              </thead>
+              <tbody id="sl-feedback-body"></tbody>
+            </table>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot hit"></i>完全相同</span>
+            <span><i class="dot near"></i>有重复但不完全相同</span>
+            <span><i class="dot super"></i>包含答案且比答案多</span>
+            <span><i class="dot sub"></i>比答案少（答案包含你的全部关键词）</span>
+            <span><i class="dot miss"></i>没有相同项</span>
+          </div>
+
+          <div class="result-card" id="sl-result-card" hidden></div>
+
+          <div class="howto-mini">
+            <h3>规则速览</h3>
+            <ul>
+              <li>三个技能（S1、S2、S3）各自单独比较，不再合并成一个集合。</li>
+              <li>同一槽位有多个变体时（例如两个 Skill 3），该槽位取并集后再比较。</li>
+              <li>颜色规则与关键词模式一致：绿=相同、黄=互有交集、橙=你多了、蓝=你还缺、灰=没交集。</li>
+              <li>稀有度差 1～2 为黄色，带 ↑ / ↓；差 3 以上为灰色。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="game-side">
+          <div class="side-card stats-card">
+            <h3>我的战绩</h3>
+            <div class="stat-grid">
+              <div><b id="sl-stat-played">0</b><span>已玩</span></div>
+              <div><b id="sl-stat-winrate">0%</b><span>胜率</span></div>
+              <div><b id="sl-stat-streak">0</b><span>连胜</span></div>
+              <div><b id="sl-stat-best">0</b><span>最高连胜</span></div>
+            </div>
+            <div class="dist" id="sl-dist"></div>
+            <div class="dist-labels" id="sl-dist-labels"></div>
+          </div>
+
+          <div class="side-card answer-card" id="sl-answer-card" hidden>
+            <h3>答案</h3>
+            <div class="answer-body" id="sl-answer-body"></div>
+          </div>
+
+          <div class="side-card tip-card">
+            <h3>线索怎么看</h3>
+            <ul>
+              <li><b>Skill 1 / 2 / 3</b>：每列对应一个技能。</li>
+              <li><b>效果</b>：该技能的效果关键词集合。</li>
+              <li><b>时机</b>：该技能的触发时机集合。</li>
+              <li>格子里的字是你猜的人格的关键词，用来对照颜色。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ============ 图鉴页 ============ -->
     <section id="panel-codex" class="panel">
       <div class="codex-toolbar">
@@ -329,5 +423,6 @@
   <script src="app.js"></script>
   <script src="app-sets.js"></script>
   <script src="app-keywords.js"></script>
+  <script src="app-slots.js"></script>
 </body>
 </html>
