@@ -19,6 +19,10 @@
     assists: '筛选：名称 / 章节 / 技能名 / 关键词'
   };
   var RES_ZH = { slash: '斩击', pierce: '突刺', blunt: '打击' };
+  var SIN_ZH = {
+    Wrath: '暴怒', Lust: '色欲', Sloth: '怠惰', Gluttony: '暴食',
+    Gloom: '忧郁', Pride: '傲慢', Envy: '嫉妒'
+  };
   var state = { kind: 'enemies' };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -30,6 +34,7 @@
   }
   function val(v) { return v == null || v === '' ? '—' : v; }
   function join(list, sep) { return (list || []).filter(Boolean).join(sep); }
+  function sinZh(s) { return SIN_ZH[s] || s || '—'; }
 
   function keywordsOf(u) {
     var out = [];
@@ -48,7 +53,7 @@
       u.clue, u.storyZh
     ];
     (u.skills || []).forEach(function (s) {
-      parts.push(s.name, s.nameEn, s.effect,
+      parts.push(s.name, s.nameEn, s.effect, s.sin, s.sinZh,
         join(s.effectKeywords, ' '), join(s.comboKeywords, ' '), join(s.timingKeywords, ' '));
     });
     (u.passives || []).forEach(function (p) {
@@ -113,10 +118,18 @@
     var sub = s.nameEn && s.nameEn !== s.name ? s.nameEn : '';
     var head = '<div class="ego-skill"><div class="ego-skill-head"><b>' +
       esc(s.name || '—') + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>';
+    var nums = [];
+    if (s.sin) nums.push(sinZh(s.sin));
+    if (s.basePower != null) nums.push('基础威力 ' + s.basePower);
+    if (s.coins != null) {
+      nums.push(s.coins + ' 币' + (s.coinPower != null
+        ? ' × ' + (s.coinPower > 0 ? '+' : '') + s.coinPower : ''));
+    }
+    var numsHtml = nums.length ? '<div class="ego-skill-nums">' + esc(nums.join(' · ')) + '</div>' : '';
     var eff = s.effect
       ? '<div class="cd-effect">' + esc(s.effect) + '</div>'
       : '<div class="cd-effect cd-effect-empty">无特殊效果</div>';
-    return head + chipsHtml(s) + eff + '</div>';
+    return head + numsHtml + chipsHtml(s) + eff + '</div>';
   }
 
   function passiveBlock(p) {
