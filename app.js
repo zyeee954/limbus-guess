@@ -459,7 +459,7 @@
             ? '<span class="cd-eff-lvl">（同步 ' + s.effectLevel + ' 起文字未再改动，与同步 4 相同）</span>'
             : '') +
           '</div>'
-        : '<div class="cd-effect cd-effect-empty">（无同步 4 效果文本）</div>';
+        : '<div class="cd-effect cd-effect-empty">无特殊效果</div>';
       var chips = '';
       if ((s.effectKeywords || []).length || (s.timingKeywords || []).length || (s.comboKeywords || []).length) {
         chips = '<div class="cd-kw">' +
