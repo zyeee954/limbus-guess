@@ -218,6 +218,8 @@ td.near { background: var(--near-bg); color: #ffe3a0; border-color: rgba(199,154
 td.miss { background: var(--miss-bg); color: #8b83a0; border-color: rgba(90,80,110,.35); }
 td.super { background: #3d2417; color: #ffc79a; border-color: rgba(214,120,50,.55); }
 .dot.super { background: #d67832; }
+td.sub { background: #16273f; color: #a8c4ff; border-color: rgba(74,127,212,.55); }
+.dot.sub { background: #4a7fd4; }
 td .arrow { font-size: 13px; font-weight: 700; margin-left: 2px; }
 td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
 

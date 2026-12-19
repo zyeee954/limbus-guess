@@ -49,13 +49,17 @@
     if (a.length !== b.length) return false;
     return a.every(function (x) { return b.indexOf(x) !== -1; });
   }
-  // hit 完全相同 / super 猜的包含答案且更多 / near 有交集但不完全 / miss 无交集
+  // hit 完全相同 / super 猜的包含答案且更多 / sub 答案包含猜测且更多
+  // near 有交集但互不包含 / miss 无交集
   function cmpSet(g, a) {
     if (sameSet(g, a)) return 'hit';
     var inter = g.filter(function (x) { return a.indexOf(x) !== -1; });
     if (!inter.length) return 'miss';
-    var isSuper = g.length > a.length && a.every(function (x) { return g.indexOf(x) !== -1; });
-    return isSuper ? 'super' : 'near';
+    var guessHasAll = a.every(function (x) { return g.indexOf(x) !== -1; });
+    if (guessHasAll && g.length > a.length) return 'super';
+    var answerHasAll = g.every(function (x) { return a.indexOf(x) !== -1; });
+    if (answerHasAll && a.length > g.length) return 'sub';
+    return 'near';
   }
   function cmpEnum(g, a) {
     if (g == null || a == null) return 'miss';
