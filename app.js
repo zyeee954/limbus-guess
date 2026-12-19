@@ -457,10 +457,13 @@
         ? '<div class="cd-effect">' + esc(s.effect) + '</div>'
         : '<div class="cd-effect cd-effect-empty">（无同步 4 效果文本）</div>';
       var chips = '';
-      if ((s.effectKeywords || []).length || (s.timingKeywords || []).length) {
+      if ((s.effectKeywords || []).length || (s.timingKeywords || []).length || (s.comboKeywords || []).length) {
         chips = '<div class="cd-kw">' +
           (s.effectKeywords || []).map(function (k) {
             return '<span class="cd-kw-chip kw-effect">' + esc(k) + '</span>';
+          }).join('') +
+          (s.comboKeywords || []).map(function (k) {
+            return '<span class="cd-kw-chip kw-combo">' + esc(k) + '</span>';
           }).join('') +
           (s.timingKeywords || []).map(function (k) {
             return '<span class="cd-kw-chip kw-timing">' + esc(k) + '</span>';

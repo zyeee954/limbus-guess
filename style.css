@@ -316,6 +316,7 @@ td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
 }
 .cd-kw-chip.kw-effect { background: rgba(201,38,60,.16); border-color: rgba(201,38,60,.45); color: #ffc9d2; }
 .cd-kw-chip.kw-timing { background: rgba(226,180,90,.13); border-color: rgba(226,180,90,.4); color: #f4dfae; }
+.cd-kw-chip.kw-combo { background: rgba(147,110,255,.16); border-color: rgba(147,110,255,.5); color: #d6c8ff; }
 .cd-close {
   position: absolute; top: 10px; right: 12px; border: none; background: #2c2438;
   color: var(--text); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 15px;
