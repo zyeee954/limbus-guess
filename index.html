@@ -21,6 +21,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="game" role="tab" aria-selected="true">开始猜</button>
       <button class="tab" data-tab="sets" role="tab" aria-selected="false">线索模式</button>
+      <button class="tab" data-tab="kw" role="tab" aria-selected="false">关键词模式</button>
       <button class="tab" data-tab="codex" role="tab" aria-selected="false">人格图鉴</button>
       <button class="tab" data-tab="howto" role="tab" aria-selected="false">玩法说明</button>
     </nav>
@@ -198,6 +199,94 @@
       </div>
     </section>
 
+    <!-- ============ 关键词模式页 ============ -->
+    <section id="panel-kw" class="panel">
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="status-row">
+            <div class="attempts" id="kw-attempts-label">剩余机会 <b>8</b> / 8</div>
+            <div class="status-msg" id="kw-status-msg">猜一位罪人的<b>人格</b>，看看关键词线索。</div>
+            <button class="btn btn-ghost" id="kw-btn-new" type="button">新一局</button>
+          </div>
+
+          <div class="guess-box" id="kw-guess-box">
+            <div class="combo">
+              <input id="kw-guess-input" type="text" autocomplete="off" spellcheck="false"
+                     placeholder="输入人格名，例如：剑契 李箱 / W公司 / 黑兽" aria-label="输入猜的人格">
+              <button class="btn btn-primary" id="kw-btn-submit" type="button">猜</button>
+              <ul class="suggest" id="kw-suggest" hidden></ul>
+            </div>
+            <div class="hint-line">支持中文名、组织名、日文名与英文名搜索 · ↑↓ 选择，Enter 确认</div>
+          </div>
+
+          <div class="table-wrap" id="kw-table-wrap" hidden>
+            <table class="feedback kw-table" id="kw-feedback-table">
+              <thead>
+                <tr class="head-row">
+                  <th class="col-guess">猜测</th>
+                  <th>罪人</th>
+                  <th>稀有度</th>
+                  <th>技能效果关键词</th>
+                  <th>触发时机</th>
+                </tr>
+              </thead>
+              <tbody id="kw-feedback-body"></tbody>
+            </table>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot hit"></i>完全相同</span>
+            <span><i class="dot near"></i>有重复但不完全相同</span>
+            <span><i class="dot super"></i>包含答案且比答案多</span>
+            <span><i class="dot miss"></i>没有相同项</span>
+            <span class="legend-note">稀有度差 1～2 显示黄色，↑ / ↓ 表示答案比猜测大 / 小</span>
+          </div>
+
+          <div class="result-card" id="kw-result-card" hidden></div>
+
+          <div class="howto-mini">
+            <h3>规则速览</h3>
+            <ul>
+              <li>关键词取自该人格三个攻击技能（S1/S2/S3，含多形态变体）的并集，重复的只算一次。</li>
+              <li>完全相同 → 绿色；有重复但不完全相同 → 黄色；你的关键词包含全部答案且更多 → 橙色；没有相同项 → 灰色。</li>
+              <li>稀有度差 1～2 为黄色，差 3 以上为灰色。</li>
+              <li>每局 8 次机会，战绩与其它模式分开记录。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="game-side">
+          <div class="side-card stats-card">
+            <h3>我的战绩</h3>
+            <div class="stat-grid">
+              <div><b id="kw-stat-played">0</b><span>已玩</span></div>
+              <div><b id="kw-stat-winrate">0%</b><span>胜率</span></div>
+              <div><b id="kw-stat-streak">0</b><span>连胜</span></div>
+              <div><b id="kw-stat-best">0</b><span>最高连胜</span></div>
+            </div>
+            <div class="dist" id="kw-dist"></div>
+            <div class="dist-labels" id="kw-dist-labels"></div>
+          </div>
+
+          <div class="side-card answer-card" id="kw-answer-card" hidden>
+            <h3>答案</h3>
+            <div class="answer-body" id="kw-answer-body"></div>
+          </div>
+
+          <div class="side-card tip-card">
+            <h3>线索怎么看</h3>
+            <ul>
+              <li><b>罪人</b>：12 位罪人之一。</li>
+              <li><b>稀有度</b>：★ / ★★ / ★★★，差 1～2 为黄色。</li>
+              <li><b>技能效果关键词</b>：三个技能效果关键词的并集。</li>
+              <li><b>触发时机</b>：三个技能触发时机的并集。</li>
+              <li>颜色只表示集合关系，不告诉你具体缺哪个词。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ============ 图鉴页 ============ -->
     <section id="panel-codex" class="panel">
       <div class="codex-toolbar">
@@ -238,5 +327,6 @@
   <script src="data/identities.data.js"></script>
   <script src="app.js"></script>
   <script src="app-sets.js"></script>
+  <script src="app-keywords.js"></script>
 </body>
 </html>

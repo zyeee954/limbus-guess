@@ -185,6 +185,8 @@ main { max-width: 1460px; margin: 0 auto; padding: 26px 22px 60px; }
 }
 table.feedback { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 1000px; }
 table.feedback.sets-table { min-width: 640px; }
+table.feedback.kw-table { min-width: 760px; }
+table.feedback.kw-table td { text-align: left; padding: 7px 8px; line-height: 1.5; }
 table.feedback th {
   font-weight: 500; font-size: 11px; color: var(--muted);
   padding: 5px 2px; text-align: center; white-space: nowrap;
@@ -214,6 +216,8 @@ table.feedback td.guess-cell img {
 td.hit  { background: var(--hit-bg); color: #a7efc0; border-color: rgba(47,158,90,.55); }
 td.near { background: var(--near-bg); color: #ffe3a0; border-color: rgba(199,154,44,.5); }
 td.miss { background: var(--miss-bg); color: #8b83a0; border-color: rgba(90,80,110,.35); }
+td.super { background: #3d2417; color: #ffc79a; border-color: rgba(214,120,50,.55); }
+.dot.super { background: #d67832; }
 td .arrow { font-size: 13px; font-weight: 700; margin-left: 2px; }
 td .sub { display: block; font-size: 10px; opacity: .8; margin-top: 1px; }
 
